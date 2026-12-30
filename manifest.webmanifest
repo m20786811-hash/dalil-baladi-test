@@ -1,0 +1,33 @@
+{
+  "name": "دليل بلدي — نسخة اختبار (بيانات وهمية)",
+  "short_name": "دليل بلدي تجربة",
+  "description": "دليل دكاترة وصيدليات ومحلات وصنايعية في كفر تصفا وكفر شكر ومنيا القمح.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f2e8",
+  "theme_color": "#093F35",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
