@@ -52,6 +52,37 @@
     }
   }
 
+  /* v224: عدادات الهيدر في الأبواب اللي ملهاش عداداتها — نعرض عدد المناطق بس بدل أرقام الدكاترة/الصيدليات */
+  function heroStats(){
+    try{
+      var hero=document.querySelector('header.hero[data-door]')||document.querySelector('header.hero')||document.querySelector('header');
+      if(!hero) return;
+      var door=hero.getAttribute('data-door')||'';
+      if(!door){ var hh=(location.hash||''); if(hh.indexOf('#/favs')===0) door='favs'; else if(hh.indexOf('#/jobs')===0) door='jobs'; else if(hh.indexOf('#/reqs')===0) door='reqs'; }
+      if(['ads','jobs','occ','favs','reqs'].indexOf(door)<0) return;
+      var st=hero.querySelector('.stats')||document.querySelector('.stats'); if(!st) return;
+      var n=(window.CITY_LIST||[]).length||3;
+      var want='<span class="stat"><b>'+n+'</b> مناطق</span>';
+      if(st.innerHTML!==want) st.innerHTML=want;
+    }catch(e){}
+  }
+
+  /* v226: حارس لشاشة «موافقة الإعلانات» — لو السيرفر ماردش، تظهر رسالة بدل ما تفضل «بنجيب…» للأبد */
+  var adsWatch = 0;
+  function adsWatchdog(){
+    try{
+      if((location.hash||'').indexOf('#/admin/ads')!==0){ adsWatch=0; return; }
+      var l=document.getElementById('admList'); if(!l){ adsWatch=0; return; }
+      var txt=l.innerText||'';
+      if(txt.indexOf('بنجيب الإعلانات')<0){ adsWatch=0; return; }
+      if(!adsWatch){ adsWatch=Date.now(); return; }
+      if(Date.now()-adsWatch > 12000){
+        l.innerHTML='<div class="mg-note warn">السيرفر ماردش على طلب الإعلانات — اضغط «تحديث» أو جرّب تاني بعد شوية.</div>';
+        adsWatch=0;
+      }
+    }catch(e){}
+  }
+
   function overlay(html){
     var o = document.createElement('div'); o.id = 'areaModal';
     o.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
@@ -132,7 +163,7 @@
     }
   }, true);
 
-  function tick(){ paint(); adminCard(); }
+  function tick(){ paint(); adminCard(); heroStats(); adsWatchdog(); }
   function soft(){ paint(); setTimeout(paint,400); setTimeout(paint,1200); setTimeout(paint,3000); }
 
   function boot(){
@@ -142,7 +173,7 @@
       mo.observe(document.body, { childList:true, subtree:true });
     }catch(e){}
     window.addEventListener('hashchange', function(){ setTimeout(soft, 250); });
-    setInterval(function(){ paint(); adminCard(); if(Date.now()-lastLoad > 120000) load(); }, 4000);
+    setInterval(function(){ paint(); adminCard(); heroStats(); if(Date.now()-lastLoad > 120000) load(); }, 4000);
     setTimeout(function(){ paint(); adminCard(); }, 1500);
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

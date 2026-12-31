@@ -181,7 +181,7 @@
 
   function ensureAdminCard(){
     var box=document.getElementById('fmAdminCard');
-    var isAdmin=/^#\/admin/.test(location.hash||'');
+    var isAdmin=/^#\/admin\/?$/.test(location.hash||'');
     if(!isAdmin){ if(box&&box.parentNode) box.remove(); return; }
     if(!signed()||!data.admin){ if(box&&box.parentNode) box.remove(); return; }
     var app=document.getElementById('app'); if(!app) return;
