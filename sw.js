@@ -1,7 +1,7 @@
 /* دليل بلدي — Service Worker (النسخة بتتغيّر مع كل بناء) */
-const V = 'dbtest-v1';
-const CORE = ['v205-family.js', 'v202-guardian.js', 'v200-attendance.js', 'jsqr.min.js', 'qrcode.min.js', 'v191-notify.js', 'v185-verified.js', 'forms-guard.js', 'media-store.js', 'v178-teachers4.js', 'v177-teachers3.js', 'v176-teachers2.js', 'v175-teachers.js', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
-  'fonts/cairo-400-ar.woff2', 'fonts/cairo-600-ar.woff2', 'fonts/cairo-700-ar.woff2', 'fonts/cairo-900-ar.woff2'];
+const V = 'dbtest-v218-20261231-1245';
+const CORE = ['v210-selfsignup.js', 'v209-areas.js', 'v208-signup.js', 'v205-family.js', 'v207-guardian.js', 'v200-attendance.js', 'jsqr.min.js', 'qrcode.min.js', 'v191-notify.js', 'v185-verified.js', 'forms-guard.js', 'media-store.js', 'v178-teachers4.js', 'v177-teachers3.js', 'v176-teachers2.js', 'v175-teachers.js', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
+  'cairo-400-ar.woff2', 'cairo-600-ar.woff2', 'cairo-700-ar.woff2', 'cairo-900-ar.woff2'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
