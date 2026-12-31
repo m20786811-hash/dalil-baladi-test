@@ -42,6 +42,12 @@
       b.type = 'button'; b.className = 'chip'; b.setAttribute('data-newarea','1');
       b.style.borderStyle = 'dashed';
       b.textContent = '➕ مكان جديد';
+      try{
+        row.style.flexWrap = 'wrap';
+        row.style.overflowX = 'visible';
+        row.style.rowGap = '8px';
+        row.style.paddingBottom = '4px';
+      }catch(e){}
       row.appendChild(b);
     }
   }
